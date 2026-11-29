@@ -1,5 +1,7 @@
 # AGENTS.md - Agent Guidelines for ProksiAbel.ee
 
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
+
 This document provides guidelines for AI agents working on this codebase.
 
 ## Project Overview
