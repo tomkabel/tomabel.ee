@@ -58,6 +58,11 @@ topics without owner input).
 - Then write the ET translation into the same file (or a parallel section),
   matching the existing draft convention in drafts/.
 - Target 800-2500 words EN. Reading time = words / 200, rounded.
+- Exception, the vendored SoK edition (`/disclosures/why-vlms-break-client-side-anti-fraud`): its listing
+  card carries the number its own page shows, not words / 200 of `paper.md`. The edition counts the visible
+  prose of the article column (no code blocks, KaTeX, SVG or embeds; 11,925 words on 2026-12-11) and divides
+  by 230 words per minute, rounded: 52 min. When the paper changes, copy the number from the edition page
+  (the `min read` line in its contents rail) into the `meta` strings of that entry in `src/content/site.ts`.
 - Keep the draft file after publishing (existing convention: the thesis
   essay draft is still in drafts/).
 
