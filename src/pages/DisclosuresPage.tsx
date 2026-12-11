@@ -70,8 +70,8 @@ export default function DisclosuresPage() {
                   example: check the session's context at the network edge, because the client's
                   account of itself is not enough. The academic version of the same claim, extended to AI agents driving
                   real browsers, is in the public SoK paper,{' '}
-                  <a href="https://github.com/tomkabel/google-botguard-security-research" className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent">
-                    "Client-Side Anti-Automation Under VLM-Based Attack"
+                  <a href="/disclosures/why-vlms-break-client-side-anti-fraud/" className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent">
+                    "SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers"
                   </a>
                   .
                 </p>
@@ -96,8 +96,8 @@ export default function DisclosuresPage() {
                   võrguserva peal, sest kliendi enda aruanne ei ole piisav. Sama väite akadeemiline
                   versioon, laiendatuna TI-agentidele, mis juhivad päris brausereid, on
                   avalikustatud SoK-uuringus{' '}
-                  <a href="https://github.com/tomkabel/google-botguard-security-research" className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent">
-                    "Client-Side Anti-Automation Under VLM-Based Attack"
+                  <a href="/disclosures/why-vlms-break-client-side-anti-fraud/" className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent">
+                    "SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers"
                   </a>
                   .
                 </p>

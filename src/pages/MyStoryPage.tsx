@@ -46,7 +46,7 @@ const acts: { heading: L; paragraphs: L[] }[] = [
 
 const work: { name: string; href: string; text: L }[] = [
   {
-    name: 'SoK: Client-Side Anti-Automation Under VLM-Based Attack',
+    name: 'SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers',
     href: 'https://github.com/tomkabel/google-botguard-security-research',
     text: {
       en: 'A systematization of five paradigms of client-side anti-fraud, from VM attestation to hardware-anchored determinism, with a cost model for attacks that synthesize operators with vision-language models. Over a hundred people have starred it on GitHub, and the BotGuard teardown behind it is on this site.',
