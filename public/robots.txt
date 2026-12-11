@@ -27,3 +27,4 @@ Allow: /
 Disallow: /.well-known/openpgpkey/
 
 Sitemap: https://tomabel.ee/sitemap.xml
+Sitemap: https://tomabel.ee/disclosures/why-vlms-break-client-side-anti-fraud/sitemap.xml

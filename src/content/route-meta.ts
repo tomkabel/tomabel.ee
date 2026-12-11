@@ -182,11 +182,11 @@ export const routeMeta = {
     },
   },
   "/disclosures/why-vlms-break-client-side-anti-fraud": {
-    en: { title: "What VLM agents change in anti-fraud — Tom Kristian Abel", description: "Fifteen years of bot detection assumes automation must forge what a real browser produces. A VLM driving a stock browser forges nothing inside it." },
+    en: { title: "SoK: Where Input Enters — Tom Kristian Abel", description: "Client-side anti-automation assumes that a bot runs inside, or instruments, the browser it drives." },
     ld: {
       type: "ScholarlyArticle",
       datePublished: "2026-09-22",
-      en: { headline: "How client-side anti-fraud actually works, and what VLM agents change", abstract: "Fifteen years of bot detection assumes an automated client must forge something a real browser produces naturally. A vision-language model driving a stock browser forges nothing inside it. The five defensive paradigms, how much of each survives operator synthesis, measurements from a small testbed, and the attestation centralization problem." },
+      en: { headline: "SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers", abstract: "Client-side anti-automation assumes that a bot runs inside, or instruments, the browser it drives. We argue that the property that decides detection is where input enters: inside the browser runtime (Environmental Forgery) or at the operating system, into an unmodified browser (Operator Synthesis). OS-level input is old; vision-language-model (VLM) agents make it cheap on every site. We systematize five defense paradigms along this axis, give a caveated cost-accounting exercise, and test it on a self-hosted testbed. In-runtime and kinematic signals separated how input was injected, not whether a VLM chose it: a straightness rule flagged scripted and VLM pointer jumps alike and missed a textbook smoothed path. What the agent added was generalisation: on nine unseen form variants it passed 50 of 54 runs where base-form scripts passed at most 18, and a text-only LLM reading the accessibility tree did as well, so vision matters mainly because it lets the agent act from outside the runtime. Two small open-weights VLMs acted in 1–2 s per call, and the cheaper one finished a five-field flow for about the price of one human CAPTCHA solve. Hardware-anchored attestation is indifferent to input modality; it moves attacker cost to real devices and accounts and concentrates trust in a few vendors and issuers." },
     },
   },
   "/disclosures/nine-dimensions-of-zero-trust": {
