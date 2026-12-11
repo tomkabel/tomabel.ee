@@ -2,7 +2,7 @@
   "caption": "Table 5.3 — Tier 1 (PAT) cost per clearance token vs. per-device rate limit (`analysis/cost_model.py`).",
   "inputs": {
     "analysis/params.json": "7dbb7fcc85741c007915de6a9ea28ded061f6e925a8050c8a16a76934f9a0743",
-    "paper.md": "98ae7aa1cc9da563c91b946874b3bfdcce32eca9bcf2fc4ccfda2ea94c1e18f8"
+    "paper.md": "ebc55f094d945a3b1c09e3ea3ee03cfde3876c2be8c3212f54abd7dca8ea53f7"
   },
   "points": [
     {
