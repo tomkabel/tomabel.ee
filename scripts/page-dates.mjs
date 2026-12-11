@@ -7,6 +7,7 @@
 // src/content/site.ts; add extra files to PAGE_EXTRA if one drives a page.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { staticPages } from '../src/content/static-pages.ts';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf-8' }).trim();
 const out = new URL('../src/content/page-dates.json', import.meta.url);
@@ -34,6 +35,11 @@ for (const m of app.matchAll(/<Route path="(\/[^"*:]*)" element=\{<Layout>(.*?)<
   const date = git('log', '-1', '--format=%cs', '--', `${base}.tsx`, ...extras);
   if (!date) throw new Error(`page-dates: no git history for ${base}.tsx`);
   dates[m[1]] = date;
+}
+// Vendored static pages have no React component: date them by their vendored directory.
+for (const [route, dir] of Object.entries(staticPages)) {
+  const date = git('log', '-1', '--format=%cs', '--', dir);
+  if (date) dates[route] = date; // not committed yet: lastmodFor falls back to datePublished
 }
 dates['/'] = git('log', '-1', '--format=%cs', '--', 'src/pages/HomePage.tsx', 'src/content/site.ts');
 writeFileSync(out, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 2) + '\n');

@@ -1,0 +1,25 @@
+import{o as C}from"./hoisted.CFOJXWB9.js";const $=`
+.dg-root { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; display: none;
+  font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #111; }
+html.debug-grid .dg-root { display: block; }
+.dg-track { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(127, 127, 127, .55); }
+.dg-track > span { position: absolute; top: 45%; left: 4px; right: 4px; padding: 2px 4px; border-radius: 3px;
+  text-align: center; overflow: hidden; background: rgba(255, 255, 255, .85); }
+.dg-track.toc { background: rgba(78, 121, 167, .10); }
+.dg-track.body { background: rgba(89, 161, 79, .10); }
+.dg-track.margin { background: rgba(240, 140, 60, .12); }
+.dg-track.gap { background: repeating-linear-gradient(45deg, rgba(127, 127, 127, .12) 0 4px, transparent 4px 8px); }
+.dg-track.outer { background: rgba(225, 87, 89, .06); }
+.dg-line { position: absolute; top: 70px; color: #c00; writing-mode: vertical-rl; transform: translateX(-12px); white-space: nowrap; }
+.dg-span { position: absolute; height: 14px; line-height: 12px; text-align: center; border: 1px solid rgba(0, 0, 0, .5);
+  border-top: 0; background: rgba(255, 255, 255, .85); }
+.dg-sticky { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(200, 0, 0, .6); }
+.dg-sticky > span { position: absolute; right: 8px; top: 2px; color: #c00; }
+.dg-badge { position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; border-radius: 4px; background: #111; color: #fff; }
+.dg-baseline { position: absolute; inset: 0; display: none;
+  background-image: linear-gradient(rgba(0, 160, 255, .22) 1px, transparent 1px); }
+html.debug-grid-baseline .dg-baseline { display: block; }
+[data-theme="dark"] .dg-root { color: #eee; }
+[data-theme="dark"] .dg-track > span, [data-theme="dark"] .dg-span { background: rgba(15, 17, 21, .85); border-color: rgba(255, 255, 255, .5); }
+[data-theme="dark"] .dg-line, [data-theme="dark"] .dg-sticky > span { color: #ff7a7a; }
+`,w=[["body","body-start","body-end"],["outset","outset-start","outset-end"],["wide","body-start","margin-end"],["page","page-start","page-end"],["screen","screen-start","screen-end"]],s=document.documentElement;let o=null,b=null;function S(t){try{const e=new URL(location.href);e.searchParams.delete("debug"),t?e.searchParams.set("grid","1"):e.searchParams.delete("grid"),history.replaceState(history.state,"",e)}catch{}}function v(t){const e=[],l=[];let n=[];const c=/\[([^\]]*)\]|([\d.]+)px/g;let g;for(;g=c.exec(t);)g[1]!==void 0?n.push(...g[1].trim().split(/\s+/).filter(Boolean)):(e.push(n),n=[],l.push(parseFloat(g[2])));return e.push(n),{names:e,sizes:l}}function i(t,e,l=""){const n=document.createElement("div");return n.className=t,Object.assign(n.style,e),n.innerHTML=l,n}function x(){if(!o||!s.classList.contains("debug-grid"))return;o.querySelectorAll(":scope > :not(.dg-baseline)").forEach(a=>a.remove());const t=document.querySelector(".content-grid");if(!t)return;const e=getComputedStyle(t),l=t.getBoundingClientRect(),{names:n,sizes:c}=v(e.gridTemplateColumns),g=parseFloat(e.columnGap)||0,d={};let u=l.left+parseFloat(e.paddingLeft);c.forEach((a,p)=>{const r=n[p],h=r.includes("body-start")?"body":r.includes("margin-start")?"margin":r.includes("toc-start")?"toc":r.includes("screen-start")||r.includes("page-end")||a>48?"outer":"gap";r.forEach(m=>d[m]=u),o.appendChild(i(`dg-track ${h}`,{left:`${u}px`,width:`${a}px`},`<span>${a>=70?`${h}<br>`:""}${Math.round(a)}</span>`)),r.length&&o.appendChild(i("dg-line",{left:`${u}px`},r.join(" "))),u+=a+(p<c.length-1?g:0)}),n[c.length].forEach(a=>d[a]=u),w.forEach(([a,p,r],h)=>{if(d[p]===void 0||d[r]===void 0)return;const m=d[r]-d[p];o.appendChild(i("dg-span",{left:`${d[p]}px`,width:`${m}px`,bottom:`${40+h*18}px`},`${a} ${Math.round(m)}px`))});const f=getComputedStyle(s).getPropertyValue("--layout-sticky-top").trim();o.appendChild(i("dg-sticky",{top:f},`<span>sticky ${f}</span>`));const k=c.length<=3?"single column":window.matchMedia("(min-width: 1280px)").matches?"rail + margin":"compact rail";o.appendChild(i("dg-badge",{},`${s.clientWidth}px | ${k} | G grid, Shift+G baseline`)),y()}function y(){if(!b)return;const t=parseFloat(getComputedStyle(s).getPropertyValue("--layout-baseline"))||8;b.style.backgroundSize=`100% ${t}px`,b.style.backgroundPosition=`0 ${-(window.scrollY%t)}px`}function L(){if(o)return;const t=document.createElement("style");t.dataset.debugGrid="",t.textContent=$,document.head.appendChild(t),o=i("dg-root",{}),o.setAttribute("aria-hidden","true"),b=i("dg-baseline",{}),o.appendChild(b),s.classList.add("debug-grid-baseline"),document.body.appendChild(o),C(x),window.addEventListener("scroll",y,{passive:!0}),document.addEventListener("keydown",e=>{e.key.toLowerCase()!=="g"||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.("input, textarea, select, [contenteditable]")||(e.shiftKey?s.classList.toggle("debug-grid-baseline"):E())})}function E(t){L();const e=t??!s.classList.contains("debug-grid");s.classList.toggle("debug-grid",e),S(e),x()}export{E as toggleDebugGrid};

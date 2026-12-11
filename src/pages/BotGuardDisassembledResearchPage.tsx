@@ -302,7 +302,7 @@ export default function BotGuardDisassembledResearchPage() {
                   to="/disclosures/why-vlms-break-client-side-anti-fraud"
                   className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
                 >
-                  How client-side anti-fraud actually works, and what VLM agents change
+                  SoK: Where Input Enters
                 </Link>{' '}
                 extends the same structural weakness to VLM-driven agents operating a real browser.
               </p>

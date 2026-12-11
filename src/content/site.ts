@@ -161,6 +161,8 @@ export const englishOnlyArticles: ReadonlySet<string> = new Set([
   '/disclosures/zero-trust-octagon',
   '/disclosures/pact-software-anchor-turn',
   '/disclosures/chatgpt-is-not-a-phishing-scanner',
+  // Vendored static edition (content/static-pages.ts); the paper has no Estonian body.
+  '/disclosures/why-vlms-break-client-side-anti-fraud',
 ]);
 
 export const disclosures: Disclosure[] = [
@@ -368,15 +370,16 @@ export const disclosures: Disclosure[] = [
   },
   {
     kind: 'essay',
-    title: { en: 'How client-side anti-fraud actually works, and what VLM agents change', et: 'Kuidas kliendipoolne pettusetõrje tegelikult töötab ja mida muudavad visuaal-keelemudelil põhinevad agendid' },
+    // Vendored edition of paper.md (content/static-pages.ts). Title, blurb and keywords are quoted from the paper; the paper has no Estonian text, so the et strings repeat the English.
+    title: { en: 'SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers', et: 'SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers' },
     blurb: {
-      en: 'Client-side anti-fraud measures the cost of forgery, not humanity. An AI agent that operates a stock browser from the operating system forges nothing inside the browser. What that does to each of the five defensive paradigms, what a small testbed measured, and why the open question is now who controls the root of trust.',
-      et: 'Kliendipoolne pettusetõrje mõõdab võltsimise hinda, mitte inimlikkust. Tehisintellekti agent, mis juhib muutmata brauserit operatsioonisüsteemi kaudu, ei võltsi brauseri sees midagi. Mida see teeb viie kaitseparadigmaga, mida mõõtis väike katsekeskkond ja miks on lahtine küsimus nüüd see, kes kontrollib usalduse juurt.',
+      en: 'Client-side anti-automation assumes that a bot runs inside, or instruments, the browser it drives. We argue that the property that decides detection is where input enters: inside the browser runtime (Environmental Forgery) or at the operating system, into an unmodified browser (Operator Synthesis). OS-level input is old; vision-language-model (VLM) agents make it cheap on every site.',
+      et: 'Client-side anti-automation assumes that a bot runs inside, or instruments, the browser it drives. We argue that the property that decides detection is where input enters: inside the browser runtime (Environmental Forgery) or at the operating system, into an unmodified browser (Operator Synthesis). OS-level input is old; vision-language-model (VLM) agents make it cheap on every site.',
     },
-    tags: ['Anti-Automation', 'VLM', 'Attestation', 'Threat Model'],
-    keywords: 'client-side anti-fraud, bot detection, vision-language model, operator synthesis, BotGuard, Private Access Tokens, DBSC, passkeys, PACT, attestation centralization, behavioral biometrics, residential proxies',
-    type: { en: 'Threat Model Analysis', et: 'Ohumudeli analüüs' },
-    meta: { en: 'Published 22 Sep 2026 · Updated 4 Oct 2026 · 15 min read', et: 'Avaldatud 22. september 2026 · Uuendatud 4. oktoober 2026 · 15 min lugemist' },
+    tags: ['Anti-Automation', 'VLM Agents', 'Attestation', 'SoK'],
+    keywords: 'Client-side anti-automation, input injection, VLM agents, computer-use agents, browser fingerprinting, behavioral biometrics, Privacy Pass, Private Access Tokens, attestation centralization, systematization of knowledge',
+    type: { en: 'Systematization of Knowledge', et: 'Systematization of Knowledge' },
+    meta: { en: 'Published 22 Sep 2026 · Updated 11 Dec 2026 · 76 min read', et: 'Avaldatud 22. september 2026 · Uuendatud 11. detsember 2026 · 76 min lugemist' },
     href: '/disclosures/why-vlms-break-client-side-anti-fraud',
   },
   {

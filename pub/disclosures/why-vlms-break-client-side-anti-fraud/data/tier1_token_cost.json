@@ -1,0 +1,121 @@
+{
+  "caption": "Table 5.3 — Tier 1 (PAT) cost per clearance token vs. per-device rate limit (`analysis/cost_model.py`).",
+  "inputs": {
+    "analysis/params.json": "7dbb7fcc85741c007915de6a9ea28ded061f6e925a8050c8a16a76934f9a0743",
+    "paper.md": "ebc55f094d945a3b1c09e3ea3ee03cfde3876c2be8c3212f54abd7dca8ea53f7"
+  },
+  "points": [
+    {
+      "rate_limit": 1,
+      "scenario": "owned-low",
+      "source": "paper.md:404 Table 5.3, row R = 1, column 2 (Owned used iPhone, low)",
+      "text": "$0.449",
+      "usd": 0.449
+    },
+    {
+      "rate_limit": 1,
+      "scenario": "owned-high",
+      "source": "paper.md:404 Table 5.3, row R = 1, column 3 (Owned used iPhone, high)",
+      "text": "$2.46",
+      "usd": 2.46
+    },
+    {
+      "rate_limit": 1,
+      "scenario": "rented-mac",
+      "source": "paper.md:404 Table 5.3, row R = 1, column 4 (Rented cloud Mac)",
+      "text": "$15.60",
+      "usd": 15.6
+    },
+    {
+      "rate_limit": 10,
+      "scenario": "owned-low",
+      "source": "paper.md:405 Table 5.3, row R = 10, column 2 (Owned used iPhone, low)",
+      "text": "$0.045",
+      "usd": 0.045
+    },
+    {
+      "rate_limit": 10,
+      "scenario": "owned-high",
+      "source": "paper.md:405 Table 5.3, row R = 10, column 3 (Owned used iPhone, high)",
+      "text": "$0.246",
+      "usd": 0.246
+    },
+    {
+      "rate_limit": 10,
+      "scenario": "rented-mac",
+      "source": "paper.md:405 Table 5.3, row R = 10, column 4 (Rented cloud Mac)",
+      "text": "$1.56",
+      "usd": 1.56
+    },
+    {
+      "rate_limit": 100,
+      "scenario": "owned-low",
+      "source": "paper.md:406 Table 5.3, row R = 100, column 2 (Owned used iPhone, low)",
+      "text": "$0.0045",
+      "usd": 0.0045
+    },
+    {
+      "rate_limit": 100,
+      "scenario": "owned-high",
+      "source": "paper.md:406 Table 5.3, row R = 100, column 3 (Owned used iPhone, high)",
+      "text": "$0.025",
+      "usd": 0.025
+    },
+    {
+      "rate_limit": 100,
+      "scenario": "rented-mac",
+      "source": "paper.md:406 Table 5.3, row R = 100, column 4 (Rented cloud Mac)",
+      "text": "$0.156",
+      "usd": 0.156
+    },
+    {
+      "rate_limit": 1000,
+      "scenario": "owned-low",
+      "source": "paper.md:407 Table 5.3, row R = 1000, column 2 (Owned used iPhone, low)",
+      "text": "$0.0004",
+      "usd": 0.0004
+    },
+    {
+      "rate_limit": 1000,
+      "scenario": "owned-high",
+      "source": "paper.md:407 Table 5.3, row R = 1000, column 3 (Owned used iPhone, high)",
+      "text": "$0.0025",
+      "usd": 0.0025
+    },
+    {
+      "rate_limit": 1000,
+      "scenario": "rented-mac",
+      "source": "paper.md:407 Table 5.3, row R = 1000, column 4 (Rented cloud Mac)",
+      "text": "$0.016",
+      "usd": 0.016
+    }
+  ],
+  "reference": {
+    "label": "one cent",
+    "source": "paper.md:411 ('drops below one cent'); the value is the meaning of the phrase, not a table cell",
+    "usd": 0.01
+  },
+  "scenarios": [
+    {
+      "id": "owned-low",
+      "label": "Owned used iPhone, low",
+      "source": "paper.md:402 Table 5.3 header, column 2"
+    },
+    {
+      "id": "owned-high",
+      "label": "Owned used iPhone, high",
+      "source": "paper.md:402 Table 5.3 header, column 3"
+    },
+    {
+      "id": "rented-mac",
+      "label": "Rented cloud Mac",
+      "source": "paper.md:402 Table 5.3 header, column 4"
+    }
+  ],
+  "source": {
+    "points": "paper.md Table 5.3 body rows, printed strings parsed to numbers; each point has its own source",
+    "scenarios": "paper.md Table 5.3 header cells"
+  },
+  "verified_by": "make numbers: analysis/cost_model.py (from analysis/params.json) asserts the table appears verbatim in paper.md section 5",
+  "x_label": "Rate limit (tokens/device/origin/day)"
+}

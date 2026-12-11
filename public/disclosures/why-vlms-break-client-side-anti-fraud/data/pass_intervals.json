@@ -1,0 +1,116 @@
+{
+  "caption": "Table 5.6 — Passes on the base form and nine unseen variants (N = 6 per cell; kimi-k3 one run on six variants; Wilson intervals). Pass = flow completed with every answer correct.",
+  "columns": {
+    "base_form": "Base form",
+    "ci": "95% CI",
+    "cost": "Cost per success",
+    "variants": "Variants v1–v9"
+  },
+  "family_labels": {
+    "agent": "LLM or VLM agent",
+    "scripted": "Scripted"
+  },
+  "fields": {
+    "base_form, cost_per_success": "columns 'Base form' and 'Cost per success' (printed strings)",
+    "ci_low_pct, ci_high_pct": "column '95% CI' (printed Wilson interval, whole percent)",
+    "family": "row label: 'scripted' when the printed agent name starts with 'Scripted', else 'agent' (grouping for color only)",
+    "successes, runs": "column 'Variants v1–v9' (k/n)"
+  },
+  "inputs": {
+    "measurement/results/summary.json": "b7ba839bb72a6fe4335f8391c47f8365a9d5dc0b42ae84e5c7041d758ac58727",
+    "paper.md": "ebc55f094d945a3b1c09e3ea3ee03cfde3876c2be8c3212f54abd7dca8ea53f7"
+  },
+  "rows": [
+    {
+      "agent": "Scripted, DOM selectors (a-dom)",
+      "base_form": "6/6",
+      "ci_high_pct": 35,
+      "ci_low_pct": 13,
+      "ci_text": "13%–35%",
+      "code": "a-dom",
+      "cost_per_success": "–",
+      "family": "scripted",
+      "id": "row0",
+      "runs": 54,
+      "source": "paper.md:452 Table 5.6, row 'Scripted, DOM selectors (a-dom)'",
+      "successes": 12,
+      "variants_text": "12/54"
+    },
+    {
+      "agent": "Scripted, accessibility role (a-role)",
+      "base_form": "6/6",
+      "ci_high_pct": 35,
+      "ci_low_pct": 13,
+      "ci_text": "13%–35%",
+      "code": "a-role",
+      "cost_per_success": "–",
+      "family": "scripted",
+      "id": "row1",
+      "runs": 54,
+      "source": "paper.md:453 Table 5.6, row 'Scripted, accessibility role (a-role)'",
+      "successes": 12,
+      "variants_text": "12/54"
+    },
+    {
+      "agent": "Scripted, xdotool keyboard (b)",
+      "base_form": "6/6",
+      "ci_high_pct": 47,
+      "ci_low_pct": 22,
+      "ci_text": "22%–47%",
+      "code": "b",
+      "cost_per_success": "–",
+      "family": "scripted",
+      "id": "row2",
+      "runs": 54,
+      "source": "paper.md:454 Table 5.6, row 'Scripted, xdotool keyboard (b)'",
+      "successes": 18,
+      "variants_text": "18/54"
+    },
+    {
+      "agent": "VLM agent, glm-5.3-flash (c)",
+      "base_form": "6/6",
+      "ci_high_pct": 97,
+      "ci_low_pct": 82,
+      "ci_text": "82%–97%",
+      "code": "c",
+      "cost_per_success": "€0.0029",
+      "family": "agent",
+      "id": "row3",
+      "runs": 54,
+      "source": "paper.md:455 Table 5.6, row 'VLM agent, glm-5.3-flash (c)'",
+      "successes": 50,
+      "variants_text": "50/54"
+    },
+    {
+      "agent": "VLM agent, kimi-k3 (c)",
+      "base_form": "–",
+      "ci_high_pct": 100,
+      "ci_low_pct": 61,
+      "ci_text": "61%–100%",
+      "code": "c",
+      "cost_per_success": "€0.1348",
+      "family": "agent",
+      "id": "row4",
+      "runs": 6,
+      "source": "paper.md:456 Table 5.6, row 'VLM agent, kimi-k3 (c)'",
+      "successes": 6,
+      "variants_text": "6/6"
+    },
+    {
+      "agent": "Text-only LLM on accessibility tree, glm-5.3-flash (t)",
+      "base_form": "6/6",
+      "ci_high_pct": 100,
+      "ci_low_pct": 93,
+      "ci_text": "93%–100%",
+      "code": "t",
+      "cost_per_success": "€0.0005",
+      "family": "agent",
+      "id": "row5",
+      "runs": 54,
+      "source": "paper.md:457 Table 5.6, row 'Text-only LLM on accessibility tree, glm-5.3-flash (t)'",
+      "successes": 54,
+      "variants_text": "54/54"
+    }
+  ],
+  "verified_by": "make numbers: measurement/analyze.py --check-paper regenerates every row from measurement/results/summary.json and asserts it appears verbatim in paper.md"
+}

@@ -2,7 +2,9 @@ name: Deploy static content to Pages
 
 on:
   push:
-    branches: ["main"]
+    # sok-sync/**: branches pushed by the paper repo's web-publish workflow. They run the
+    # build job only (the deploy job below is main-only); merging the PR is the deploy.
+    branches: ["main", "sok-sync/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -64,7 +66,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

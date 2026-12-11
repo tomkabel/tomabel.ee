@@ -1,0 +1,39 @@
+name: Open a PR for a SoK edition sync
+
+# The paper repo (google-botguard-security-research, web-publish workflow) pushes a
+# sok-sync/<paper-sha> branch here with a freshly vendored edition. This opens the PR
+# for it. The branch push itself runs the build job of static.yml (a PR opened with
+# GITHUB_TOKEN does not trigger pull_request workflows); merging the PR is the deploy.
+#
+# Needs the repo setting "Allow GitHub Actions to create and approve pull requests"
+# (Settings > Actions > General). Without it the step warns with the compare URL
+# instead of failing, and the PR can be opened by hand.
+on:
+  push:
+    branches: ["sok-sync/**"]
+
+permissions: {}
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Open the PR if none exists for this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          existing="$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')"
+          if [ "$existing" != "0" ]; then
+            echo "PR for $BRANCH already open"
+            exit 0
+          fi
+          body="Automated sync of the interactive SoK edition from the paper repository (branch ${BRANCH}, commit ${HEAD_SHA}). See public/disclosures/why-vlms-break-client-side-anti-fraud/SOURCE for the exact paper commit. Merging deploys it."
+          if ! gh pr create --base main --head "$BRANCH" --title "chore(sok): sync interactive edition (${BRANCH#sok-sync/})" --body "$body"; then
+            echo "::warning::Could not open the PR (enable 'Allow GitHub Actions to create and approve pull requests'?). Open it manually: https://github.com/${GH_REPO}/compare/main...${BRANCH}"
+          fi

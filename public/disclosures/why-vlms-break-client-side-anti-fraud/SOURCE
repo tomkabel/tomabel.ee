@@ -1,0 +1,16 @@
+Vendored build of the interactive SoK edition. Do not edit by hand; regenerate with
+scripts/sync-sok-edition.sh <dist>.
+
+source_repo:    git@github.com:tomkabel/google-botguard-security-research.git
+source_commit:  41f009a0d33afc7c4ca76004326088c7732ea655
+source_branch:  web-edition
+source_subject: feat(paper): name the author in paper.md, point Appendix B at the public repo, publish via CI
+source_tree:    clean
+dist_path:      /home/notroot/Documents/google-botguard-security-research/web/app/dist
+synced_at:      2026-12-11T17:10:45Z
+url_prefix:     /disclosures/why-vlms-break-client-side-anti-fraud/
+files:          26
+size_kib:       1420
+transforms:     *.gz and robots.txt dropped (sitemap.xml kept); inline <script> moved to _astro/inline.<hash>.js
+                (site CSP is script-src 'self'); hard-coded '/data/' and '/vendor/d3.min.js'
+                in scripts/embed-runtime.js moved under url_prefix.
