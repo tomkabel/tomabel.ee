@@ -370,7 +370,7 @@ export const disclosures: Disclosure[] = [
   },
   {
     kind: 'essay',
-    // Vendored edition of paper.md (content/static-pages.ts). Title, blurb and keywords are quoted from the paper; the paper has no Estonian text, so the et strings repeat the English.
+    // Vendored edition of paper.md (content/static-pages.ts). The read time is the edition page's own figure (visible prose / 230 wpm, see docs/content-pipeline.md), not words / 200 of paper.md. Title, blurb and keywords are quoted from the paper; the paper has no Estonian text, so the et strings repeat the English.
     title: { en: 'SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers', et: 'SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers' },
     blurb: {
       en: 'Client-side anti-automation assumes that a bot runs inside, or instruments, the browser it drives. We argue that the property that decides detection is where input enters: inside the browser runtime (Environmental Forgery) or at the operating system, into an unmodified browser (Operator Synthesis). OS-level input is old; vision-language-model (VLM) agents make it cheap on every site.',
@@ -379,7 +379,7 @@ export const disclosures: Disclosure[] = [
     tags: ['Anti-Automation', 'VLM Agents', 'Attestation', 'SoK'],
     keywords: 'Client-side anti-automation, input injection, VLM agents, computer-use agents, browser fingerprinting, behavioral biometrics, Privacy Pass, Private Access Tokens, attestation centralization, systematization of knowledge',
     type: { en: 'Systematization of Knowledge', et: 'Systematization of Knowledge' },
-    meta: { en: 'Published 22 Sep 2026 · Updated 11 Dec 2026 · 76 min read', et: 'Avaldatud 22. september 2026 · Uuendatud 11. detsember 2026 · 76 min lugemist' },
+    meta: { en: 'Published 22 Sep 2026 · Updated 11 Dec 2026 · 52 min read', et: 'Avaldatud 22. september 2026 · Uuendatud 11. detsember 2026 · 52 min lugemist' },
     href: '/disclosures/why-vlms-break-client-side-anti-fraud',
   },
   {
