@@ -151,10 +151,10 @@ export default function WhatClientSideTrustIsActuallyWorthPage() {
                 not a verdict, is formalized and extended to AI agents driving real browsers in the
                 public SoK paper{' '}
                 <a
-                  href="https://github.com/tomkabel/google-botguard-security-research"
+                  href="/disclosures/why-vlms-break-client-side-anti-fraud/"
                   className="text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
                 >
-                  "Client-Side Anti-Automation Under VLM-Based Attack"
+                  "SoK: Where Input Enters — Client-Side Anti-Automation When AI Agents Drive Unmodified Browsers"
                 </a>
                 , which covers the same argument at academic depth and traces which architectural
                 properties survive the shift from scripted bots to VLM-driven ones.

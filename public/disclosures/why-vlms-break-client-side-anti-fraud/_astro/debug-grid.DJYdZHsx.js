@@ -1,4 +1,4 @@
-import{o as C}from"./hoisted.CFOJXWB9.js";const $=`
+import{o as C}from"./hoisted.DU_R6iwn.js";const $=`
 .dg-root { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; display: none;
   font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #111; }
 html.debug-grid .dg-root { display: block; }

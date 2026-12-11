@@ -4,6 +4,12 @@
   // table's own strings. The table stays in the article next to this figure; the embed supplements it.
   Embed.mount('d3-tier1-token-cost', async (ctx) => {
     const { root } = ctx;
+    // Provenance sits in a collapsed "Data and code" disclosure; its text stays in the DOM.
+    const provenanceBox = (host) => {
+      const box = d3.select(host).append('details').attr('class', 'cs-source');
+      box.append('summary').text('Data and code');
+      return box.append('p');
+    };
     const data = await ctx.data();
     if (!Array.isArray(data.points) || !Array.isArray(data.scenarios)) {
       throw new Error('Expected "scenarios" and "points" in ' + ctx.files[0]);
@@ -46,7 +52,7 @@
     const overlay = svg.append('rect').attr('fill', 'transparent');
     const legend = d3.select(root).append('div').attr('class', 'legend');
     const tip = d3.select(root).append('div').attr('class', 'd3-tooltip').attr('aria-hidden', 'true');
-    d3.select(root).append('p').attr('class', 'cs-source').html(
+    provenanceBox(root).html(
       'Source: <code>' + escapeHtml(ctx.files[0].split('/').pop()) + '</code>, the printed rows of Table 5.3 in <code>paper.md</code>. ' +
       'The rows are checked verbatim by <code>make numbers</code> (<code>analysis/cost_model.py</code>, from <code>analysis/params.json</code>). ' +
       'The dashed line is the one-cent threshold named in the text, not a table cell.');

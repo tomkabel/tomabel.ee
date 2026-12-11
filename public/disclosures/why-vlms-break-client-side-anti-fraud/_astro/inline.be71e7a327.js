@@ -36,8 +36,8 @@
     const ink = (c) => (1.05 / (rl(c) + 0.05) > (rl(c) + 0.05) / 0.05 ? '#fff' : '#000');
 
     let sel = null;      // selected cost category index, or null
-    let layout = null;   // 'grid' | 'list'
-    let focus = [0, 0];  // roving tabindex position in the grid layout
+    let layout = null;   // 'grid' | 'compact' (narrow screens: one-letter cell labels, key in the legend)
+    let focus = [0, 0];  // roving tabindex position in the grid
 
     const axis = d3.select(root).append('p').attr('class', 'cs-axis');
     const body = d3.select(root).append('div').attr('class', 'cs-body');
@@ -46,7 +46,10 @@
       .text('Select a cost category to highlight its cells.');
     const legendItems = legend.append('div').attr('class', 'cs-legend-items')
       .attr('role', 'group').attr('aria-labelledby', 'cs-lt-' + uid);
-    const source = d3.select(root).append('p').attr('class', 'cs-source');
+    // Provenance sits in a collapsed "Data and code" disclosure; its text stays in the DOM.
+    const sourceBox = d3.select(root).append('details').attr('class', 'cs-source');
+    sourceBox.append('summary').text('Data and code');
+    const source = sourceBox.append('p');
     const tip = d3.select(root).append('div').attr('class', 'd3-tooltip').attr('aria-hidden', 'true');
 
     // Provenance, taken from the data file's own source map and note.
@@ -58,36 +61,31 @@
       escapeHtml(data.note || ''));
 
     const label = (i, j) => `${types[i]}, ${attackers[j]}: ${costs[grid[i][j]]}`;
+    // One-letter codes of the categories, read from the category names (first letter; two letters when two names share one).
+    const codes = costs.map((c, k) => {
+      const one = String(c).trim().charAt(0).toUpperCase();
+      return costs.filter((o) => String(o).trim().charAt(0).toUpperCase() === one).length > 1
+        ? String(c).trim().slice(0, 2) : one;
+    });
 
     function build() {
       body.html('');
-      if (layout === 'grid') {
-        axis.text('Attacker class (columns) by defense type (rows)').style('display', null);
-        const table = body.append('table').attr('class', 'cs-grid')
-          .attr('aria-label', 'Where the attacker\'s marginal cost lands, by defense type and attacker class');
-        const head = table.append('thead').append('tr');
-        head.append('td');
-        head.selectAll('th').data(attackers).join('th').attr('scope', 'col').attr('class', 'colhead').text((d) => d);
-        const rows = table.append('tbody').selectAll('tr').data(grid).join('tr');
-        rows.append('th').attr('scope', 'row').attr('class', 'rowhead').text((d, i) => types[i]);
-        rows.selectAll('td').data((row, i) => row.map((v, j) => ({ i, j, v }))).join('td')
-          .attr('class', 'cell')
-          .attr('data-i', (d) => d.i).attr('data-j', (d) => d.j)
-          .attr('tabindex', (d) => (d.i === focus[0] && d.j === focus[1] ? 0 : -1))
-          .attr('aria-label', (d) => label(d.i, d.j))
-          .text((d) => costs[d.v]);
-      } else {
-        axis.style('display', 'none');
-        const groups = body.append('ul').attr('class', 'cs-groups').selectAll('li').data(grid).join('li');
-        groups.append('h4').text((d, i) => types[i]);
-        groups.append('ul').selectAll('li').data((row, i) => row.map((v, j) => ({ i, j, v }))).join('li')
-          .each(function (d) {
-            const li = d3.select(this);
-            li.append('span').attr('class', 'attacker').text(attackers[d.j]);
-            li.append('span').attr('class', 'cell').attr('data-i', d.i).attr('data-j', d.j)
-              .text(costs[d.v]);
-          });
-      }
+      const compact = layout === 'compact';
+      root.classList.toggle('is-compact', compact);
+      axis.text('Attacker class (columns) by defense type (rows)');
+      const table = body.append('table').attr('class', 'cs-grid')
+        .attr('aria-label', 'Where the attacker\'s marginal cost lands, by defense type and attacker class');
+      const head = table.append('thead').append('tr');
+      head.append('td');
+      head.selectAll('th').data(attackers).join('th').attr('scope', 'col').attr('class', 'colhead').text((d) => d);
+      const rows = table.append('tbody').selectAll('tr').data(grid).join('tr');
+      rows.append('th').attr('scope', 'row').attr('class', 'rowhead').text((d, i) => types[i]);
+      rows.selectAll('td').data((row, i) => row.map((v, j) => ({ i, j, v }))).join('td')
+        .attr('class', 'cell')
+        .attr('data-i', (d) => d.i).attr('data-j', (d) => d.j)
+        .attr('tabindex', (d) => (d.i === focus[0] && d.j === focus[1] ? 0 : -1))
+        .attr('aria-label', (d) => label(d.i, d.j))
+        .text((d) => (compact ? codes[d.v] : costs[d.v]));
     }
 
     function clearHover() {
@@ -132,7 +130,7 @@
         })
         .each(function (d, k) {
           d3.select(this).select('.swatch').style('background', palette[k]);
-          d3.select(this).select('.name').text(d);
+          d3.select(this).select('.name').text(layout === 'compact' ? codes[k] + ' · ' + d : d);
         });
     }
 
@@ -140,19 +138,19 @@
     const cellOf = (e) => (e.target.closest ? e.target.closest('.cell') : null);
     root.addEventListener('pointerover', (e) => {
       const c = cellOf(e);
-      if (c && layout === 'grid' && e.pointerType !== 'touch') showHover(c, true);
+      if (c && e.pointerType !== 'touch') showHover(c, true);
     }, { signal: ctx.signal });
     root.addEventListener('pointerleave', clearHover, { signal: ctx.signal });
     root.addEventListener('focusin', (e) => {
       const c = cellOf(e);
-      if (c && layout === 'grid') { focus = [+c.dataset.i, +c.dataset.j]; showHover(c, true); }
+      if (c) { focus = [+c.dataset.i, +c.dataset.j]; showHover(c, true); }
     }, { signal: ctx.signal });
     root.addEventListener('focusout', (e) => {
       if (!root.contains(e.relatedTarget) || !cellOf({ target: e.relatedTarget })) clearHover();
     }, { signal: ctx.signal });
     root.addEventListener('keydown', (e) => {
       const c = cellOf(e);
-      if (!c || layout !== 'grid') return;
+      if (!c) return;
       let [i, j] = [+c.dataset.i, +c.dataset.j];
       const R = types.length; const C = attackers.length;
       if (e.key === 'ArrowRight') j = Math.min(C - 1, j + 1);
@@ -171,7 +169,7 @@
     }, { signal: ctx.signal });
 
     return ({ width }) => {
-      const next = width < NARROW ? 'list' : 'grid';
+      const next = width < NARROW ? 'compact' : 'grid';
       if (next !== layout) { layout = next; build(); }
       paint(ctx.colors('categorical', costs.length));
     };

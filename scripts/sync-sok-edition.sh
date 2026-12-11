@@ -42,7 +42,8 @@ target="$repo/public/disclosures/$SLUG"
 [ -f "$dist/index.html" ] || { echo "FAIL: $dist/index.html missing" >&2; exit 1; }
 [ -d "$dist/_astro" ] && [ -n "$(ls -A "$dist/_astro")" ] || { echo "FAIL: $dist/_astro missing or empty" >&2; exit 1; }
 
-if ! grep -q "href=\"${PREFIX}_astro/" "$dist/index.html"; then
+# A stylesheet link (href) or, when Astro inlines the stylesheets, a script (src) under the base path proves it.
+if ! grep -Eq "(href|src)=\"${PREFIX}_astro/" "$dist/index.html"; then
   if [ "$allow_root" -eq 0 ]; then
     echo "FAIL: dist was not built with base '${PREFIX%/}' (no ${PREFIX}_astro/ references)." >&2
     echo "      Rebuild the paper repo web app with that Astro base, or pass --allow-root-base to diagnose." >&2
