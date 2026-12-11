@@ -71,9 +71,10 @@ cleanup() { rm -rf "$stage"; [ -z "$old" ] || rm -rf "$old"; }
 trap cleanup EXIT
 
 # Copy everything except what GitHub Pages cannot use or must not serve:
-# precompressed *.gz (Pages does its own gzip), and robots.txt / sitemap.xml (only the site-root
-# ones count; tomabel.ee's sitemap already lists this URL).
-(cd "$dist" && find . -type f ! -name '*.gz' ! -path './robots.txt' ! -path './sitemap.xml' -print0 | sort -z) |
+# precompressed *.gz (Pages does its own gzip) and the edition's robots.txt (only the site-root
+# one counts). The edition's sitemap.xml is kept: it lists only URLs under this prefix, so it is
+# a valid sitemap at this path, and the site-root robots.txt declares it as an extra Sitemap line.
+(cd "$dist" && find . -type f ! -name '*.gz' ! -path './robots.txt' -print0 | sort -z) |
   while IFS= read -r -d '' f; do
     mkdir -p "$stage/$(dirname "$f")"
     cp -p "$dist/$f" "$stage/$f"
@@ -102,7 +103,7 @@ synced_at:      $(date -u +%Y-%m-%dT%H:%M:%SZ)
 url_prefix:     ${PREFIX}
 files:          ${files}
 size_kib:       ${bytes}
-transforms:     *.gz, robots.txt, sitemap.xml dropped; inline <script> moved to _astro/inline.<hash>.js
+transforms:     *.gz and robots.txt dropped (sitemap.xml kept); inline <script> moved to _astro/inline.<hash>.js
                 (site CSP is script-src 'self'); hard-coded '/data/' and '/vendor/d3.min.js'
                 in scripts/embed-runtime.js moved under url_prefix.
 EOF
