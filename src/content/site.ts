@@ -161,6 +161,8 @@ export const englishOnlyArticles: ReadonlySet<string> = new Set([
   '/disclosures/zero-trust-octagon',
   '/disclosures/pact-software-anchor-turn',
   '/disclosures/chatgpt-is-not-a-phishing-scanner',
+  // Vendored static edition (content/static-pages.ts); the paper has no Estonian body.
+  '/disclosures/why-vlms-break-client-side-anti-fraud',
 ]);
 
 export const disclosures: Disclosure[] = [

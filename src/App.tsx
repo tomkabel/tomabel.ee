@@ -29,7 +29,6 @@ const ThePinThatCannotBeDelegatedResearchPage = React.lazy(() => import('./pages
 const RussianCyberOpsEstoniaHostingResearchPage = React.lazy(() => import('./pages/RussianCyberOpsEstoniaHostingResearchPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const MyStoryPage = React.lazy(() => import('./pages/MyStoryPage'));
-const VlmAntiFraudResearchPage = React.lazy(() => import('./pages/VlmAntiFraudResearchPage'));
 const NineDimensionsZeroTrustPage = React.lazy(() => import('./pages/NineDimensionsZeroTrustPage'));
 const Fortune500IllusionResearchPage = React.lazy(() => import('./pages/Fortune500IllusionResearchPage'));
 const MoveFastFixItInProdResearchPage = React.lazy(() => import('./pages/MoveFastFixItInProdResearchPage'));
@@ -194,7 +193,6 @@ function App({ location }: { location?: string }) {
             <Route path="/disclosures/russian-cyber-ops-estonia-hosting" element={<Layout><Lazy><RussianCyberOpsEstoniaHostingResearchPage /></Lazy></Layout>} />
             <Route path="/about" element={<Layout><Lazy><AboutPage /></Lazy></Layout>} />
             <Route path="/my-story" element={<Layout><Lazy><MyStoryPage /></Lazy></Layout>} />
-            <Route path="/disclosures/why-vlms-break-client-side-anti-fraud" element={<Layout><Lazy><VlmAntiFraudResearchPage /></Lazy></Layout>} />
             <Route path="/disclosures/nine-dimensions-of-zero-trust" element={<Layout><Lazy><NineDimensionsZeroTrustPage /></Lazy></Layout>} />
             <Route path="/disclosures/the-fortune-500-illusion-of-control" element={<Layout><Lazy><Fortune500IllusionResearchPage /></Lazy></Layout>} />
             <Route path="/disclosures/move-fast-fix-it-in-prod" element={<Layout><Lazy><MoveFastFixItInProdResearchPage /></Lazy></Layout>} />

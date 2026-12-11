@@ -10,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 // Node 22.18+ loads .ts directly (type stripping), so the build and the app
 // share one metadata module with no copy to drift.
+import { staticPages } from '../src/content/static-pages.ts';
 import { articleMetaFor, jsonLdFor, lastmodFor, metaFor, pageUrl, routeMeta } from '../src/content/route-meta.ts';
 // Built by `vite build --ssr src/entry-server.tsx` (see package.json "build").
 import { render } from '../dist-ssr/entry-server.js';
@@ -21,9 +22,34 @@ const attr = (value) =>
 const setTag = (html, pattern, tag) => html.replace(pattern, () => tag);
 
 // The static shells are the English originals; '/' is index.html itself.
+// Vendored static builds (src/content/static-pages.ts) are copied from public/ by
+// Vite; emitting a shell for them would overwrite the real page. They keep their
+// routeMeta entry, so the sitemap below still lists them.
 const routes = Object.keys(routeMeta)
-  .filter((path) => path !== '/')
+  .filter((path) => path !== '/' && !(path in staticPages))
   .map((path) => path.slice(1));
+
+// Gate: a vendored page must be present and indexable, since the sitemap lists it
+// and the React route that used to serve it is gone. A missing or noindex copy
+// would ship a 404 (or a deindexed page) under a URL other pages link to.
+for (const path of Object.keys(staticPages)) {
+  const file = `pub${path}/index.html`;
+  let page;
+  try {
+    page = readFileSync(file, 'utf-8');
+  } catch {
+    console.error(`FAIL: ${file} is missing. Vendor it with scripts/sync-sok-edition.sh <dist> (see ${staticPages[path]}).`);
+    process.exit(1);
+  }
+  if (/<meta[^>]+name="robots"[^>]*noindex/i.test(page) || !/<title>[^<]+<\/title>/.test(page)) {
+    console.error(`FAIL: ${file} is noindex or has no <title>, but ${path} is in sitemap.xml`);
+    process.exit(1);
+  }
+  if (/<script\b(?![^>]*\bsrc=)(?![^>]*type="application\/(ld\+)?json")[^>]*>/i.test(page)) {
+    console.error(`FAIL: ${file} has an inline <script>; the site CSP is script-src 'self'. Re-run scripts/sync-sok-edition.sh.`);
+    process.exit(1);
+  }
+}
 
 // The empty shell, read once: index.html itself gets the home page body below,
 // and 404.html must stay empty so the client renders NotFound.

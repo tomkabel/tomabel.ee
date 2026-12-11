@@ -183,12 +183,10 @@ export const routeMeta = {
   },
   "/disclosures/why-vlms-break-client-side-anti-fraud": {
     en: { title: "What VLM agents change in anti-fraud — Tom Kristian Abel", description: "Fifteen years of bot detection assumes automation must forge what a real browser produces. A VLM driving a stock browser forges nothing inside it." },
-    et: { title: "Mida VLM-agendid pettusetõrjes muudavad — Tom Kristian Abel", description: "Viisteist aastat robotituvastust eeldab, et automaatika peab matkima seda, mida päris brauser tekitab. Muutmata brauserit juhtiv VLM ei võltsi selles midagi." },
     ld: {
       type: "ScholarlyArticle",
       datePublished: "2026-09-22",
       en: { headline: "How client-side anti-fraud actually works, and what VLM agents change", abstract: "Fifteen years of bot detection assumes an automated client must forge something a real browser produces naturally. A vision-language model driving a stock browser forges nothing inside it. The five defensive paradigms, how much of each survives operator synthesis, measurements from a small testbed, and the attestation centralization problem." },
-      et: { headline: "Kuidas kliendipoolne pettusetõrje tegelikult töötab ja mida muudavad visuaal-keelemudelil põhinevad agendid", abstract: "Viisteist aastat robotituvastust eeldab, et automaatne klient peab matkima midagi, mida päris brauser tekitab loomulikult. Visuaal-keelemudel, mis juhib muutmata brauserit, ei võltsi selle sees midagi. Viis kaitseparadigmat, kui palju igaühest operaatori sünteesi üle elab, väikese katsekeskkonna mõõtmised ja atesteerimise tsentraliseerimise probleem." },
     },
   },
   "/disclosures/nine-dimensions-of-zero-trust": {
