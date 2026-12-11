@@ -1,0 +1,79 @@
+{
+  "attackers": [
+    "Env. Forgery",
+    "Scripted OS input",
+    "OpSyn VLM",
+    "Hybrid",
+    "Device farm"
+  ],
+  "colors": [
+    "#4C78A8",
+    "#F58518",
+    "#54A24B",
+    "#B279A2",
+    "#E45756"
+  ],
+  "costs": [
+    "Forgery / RE",
+    "IP / proxy",
+    "Motor kinematics",
+    "Aged state",
+    "Device / account"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      1,
+      1,
+      4
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    [
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  ],
+  "inputs": {
+    "analysis/figure_cost_shift.py": "7f2631cc9e79a3c626e339d90266c20c5f543c879ecef9a12554af47b2feb79d",
+    "analysis/params.json": "7dbb7fcc85741c007915de6a9ea28ded061f6e925a8050c8a16a76934f9a0743"
+  },
+  "note": "Categorical assessment from analysis/figure_cost_shift.py, the authors' assessment and not a measurement; no value is derived from analysis/params.json.",
+  "source": {
+    "attackers": "analysis/figure_cost_shift.py:ATTACKERS",
+    "colors": "analysis/figure_cost_shift.py:COLORS (the PDF palette; the embed maps ctx.colors() instead)",
+    "costs": "analysis/figure_cost_shift.py:COSTS",
+    "grid": "analysis/figure_cost_shift.py:GRID (row = TYPES index, column = ATTACKERS index, value = COSTS index; F,P,K,A,D = range(5))",
+    "types": "analysis/figure_cost_shift.py:TYPES"
+  },
+  "types": [
+    "I  VM attestation",
+    "II  Stateful telemetry",
+    "III  Behavioral biometrics",
+    "IV  Anonymous attestation (HW)",
+    "V  Hardware binding (DBSC/passkeys)"
+  ]
+}
